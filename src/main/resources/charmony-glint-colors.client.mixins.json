@@ -10,7 +10,9 @@
   "client": [
     "glint_colors.EquipmentLayerRendererMixin",
     "glint_colors.GuiGraphicsMixin",
+    "glint_colors.ItemFeatureRendererMixin",
     "glint_colors.ItemModelsMixin",
+    "glint_colors.ItemSubmitMixin",
     "glint_colors.LayerRenderStateMixin",
     "glint_colors.RenderBuffersMixin",
     "glint_colors.RenderTypeMixin"

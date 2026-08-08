@@ -1,10 +1,11 @@
 package svenhjol.charmony.glint_colors.client.mixins.glint_colors;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -25,20 +26,29 @@ public class LayerRenderStateMixin implements FoilColorHolder {
         dyeColor = GlintColors.feature().common.get().handlers.get(stack);
     }
 
+    @SuppressWarnings("AddedMixinMembersNamePattern")
+    @Unique
+    @Override
+    public @Nullable DyeColor getFoilColor() {
+        return dyeColor;
+    }
+
     @Inject(
-        method = "render",
+        method = "submit",
         at = @At("HEAD")
     )
-    public void hookRenderStart(PoseStack poseStack, MultiBufferSource multiBufferSource, int i, int j, CallbackInfo ci) {
+    public void hookRenderStart(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int light, int overlay,
+                                int outlineColor, CallbackInfo ci) {
         GlintColors.feature().handlers.setTargetColor(dyeColor);
     }
 
 
     @Inject(
-        method = "render",
+        method = "submit",
         at = @At("TAIL")
     )
-    public void hookRenderFinish(PoseStack poseStack, MultiBufferSource multiBufferSource, int i, int j, CallbackInfo ci) {
+    public void hookRenderFinish(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int light, int overlay,
+                                 int outlineColor, CallbackInfo ci) {
         GlintColors.feature().handlers.setTargetColor(null);
     }
 }

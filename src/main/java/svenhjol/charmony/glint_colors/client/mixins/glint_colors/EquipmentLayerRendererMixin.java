@@ -2,7 +2,7 @@ package svenhjol.charmony.glint_colors.client.mixins.glint_colors;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.Model;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
 import net.minecraft.resources.ResourceKey;
@@ -19,10 +19,13 @@ import svenhjol.charmony.glint_colors.client.features.glint_colors.GlintColors;
 @Mixin(EquipmentLayerRenderer.class)
 public class EquipmentLayerRendererMixin {
     @Inject(
-        method = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/resources/ResourceLocation;)V",
+        method = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/ResourceLocation;II)V",
         at = @At("HEAD")
     )
-    private void hookRenderLayers(EquipmentClientInfo.LayerType layerType, ResourceKey<EquipmentAsset> resourceKey, Model model, ItemStack itemStack, PoseStack poseStack, MultiBufferSource multiBufferSource, int i, @Nullable ResourceLocation resourceLocation, CallbackInfo ci) {
+    private void hookRenderLayers(EquipmentClientInfo.LayerType layerType, ResourceKey<EquipmentAsset> resourceKey,
+                                  Model<?> model, Object renderState, ItemStack itemStack, PoseStack poseStack,
+                                  SubmitNodeCollector submitNodeCollector, int light, @Nullable ResourceLocation texture,
+                                  int outlineColor, int layer, CallbackInfo ci) {
         GlintColors.feature().handlers.setTargetStack(itemStack);
     }
 }
