@@ -19,7 +19,7 @@ public final class GlintColorTemplates extends SidedFeature {
             Chance (out of 1.0) of a colored glint smithing template appearing in ancient city loot.
             A value of zero prevents the template from being added."""
     )
-    private static double ancientCityLootChance = 0.2d;
+    private static double ancientCityLootChance = 0.25d;
 
     @Configurable(
         name = "Stronghold loot chance",

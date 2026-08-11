@@ -51,11 +51,26 @@ public class Registers extends Setup<GlintColorTemplates> {
     @Override
     public Runnable boot() {
         return () -> {
+            SmithingTableEvents.CAN_PLACE.handle(this::handleCanPlace);
             SmithingTableEvents.CALCULATE_OUTPUT.handle(this::handleCalculateOutput);
             SmithingTableEvents.CAN_TAKE.handle(this::handleCanTake);
             SmithingTableEvents.ON_TAKE.handle(this::handleOnTake);
             LootTableEvents.MODIFY.register(this::handleLootTableModify);
         };
+    }
+
+    private boolean handleCanPlace(SmithingTableInstance instance, int slot, ItemStack stack) {
+        if (slot == 0) {
+            return stack.is(item.get());
+        }
+        if (slot == 1) {
+            return stack.isEnchanted()
+                || (feature().allowUnenchantedItems() && stack.is(Tags.ENCHANTABLES));
+        }
+        if (slot == 2) {
+            return stack.is(Tags.COLORED_DYES);
+        }
+        return false;
     }
 
     private void handleLootTableModify(ResourceKey<LootTable> key, LootTable.Builder builder, LootTableSource source, HolderLookup.Provider provider) {
